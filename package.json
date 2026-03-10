@@ -1,0 +1,21 @@
+{
+  "name": "june-on-x",
+  "version": "1.0.0",
+  "description": "X automation system for june.exe, the Cobalt intern agent",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "auth": "npx tsx src/auth.ts",
+    "tweet": "npx tsx src/index.ts tweet",
+    "mentions": "npx tsx src/index.ts mentions"
+  },
+  "dependencies": {
+    "@xdevplatform/xdk": "latest",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0"
+  }
+}
