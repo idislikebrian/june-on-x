@@ -34,7 +34,7 @@ async function main(): Promise<void> {
   const oauth2Config: OAuth2Config = {
     clientId: clientId!,
     clientSecret: clientSecret!,
-    redirectUri: 'http://localhost:3000/callback',
+    redirectUri: 'https://wearecobalt.net',
     scope: ['tweet.read', 'tweet.write', 'users.read', 'offline.access'],
   };
 
@@ -54,8 +54,8 @@ async function main(): Promise<void> {
   console.log('1. Visit this URL in your browser:\n');
   console.log(`   ${authUrl}\n`);
   console.log('2. Authorize the app.');
-  console.log('3. You will be redirected to http://localhost:3000/callback?code=...');
-  console.log('   (The page won\'t load — that\'s fine. Copy the full URL from your browser.)\n');
+  console.log('3. You will be redirected to https://wearecobalt.net?code=...');
+  console.log('   Copy the full URL from your browser address bar.\n');
 
   const callbackUrl = await promptUser('Paste the full callback URL here: ');
 
