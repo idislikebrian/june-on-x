@@ -1,8 +1,14 @@
 import { xClient } from './xClient';
 
-export async function postTweet(text: string): Promise<string | undefined> {
+export async function postTweet(text: string, mediaIds?: string[]): Promise<string | undefined> {
   try {
-    const response = await xClient.posts.create({ text });
+    const body: Parameters<typeof xClient.posts.create>[0] = { text };
+
+    if (mediaIds && mediaIds.length > 0) {
+      body.media = { media_ids: mediaIds };
+    }
+
+    const response = await xClient.posts.create(body);
     const id = response.data?.id;
     console.log(`Tweet posted successfully! ID: ${id}`);
     return id;
